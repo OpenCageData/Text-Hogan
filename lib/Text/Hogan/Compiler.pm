@@ -301,7 +301,7 @@ sub stringify_substitutions {
 
     my @items;
     for my $key (sort keys %$obj) {
-        push @items, sprintf('"%s" => sub { my ($self,$c,$p,$t,$i) = @_; %s }', esc($key), $obj->{$key});
+        push @items, sprintf('"%s" => sub { my ($c,$p,$t,$i) = @_; %s }', esc($key), $obj->{$key});
     }
 
     return sprintf("{ %s }", join(', ', @items));
@@ -383,7 +383,7 @@ sub make_partials {
     }
 
     for my $key (sort keys %{ $code_obj->{'subs'} }) {
-        $template->{'subs'}{$key} = eval "sub { my (\$t, \$c, \$p, \$t, \$i) = \@_; $code_obj->{subs}{$key}; }";
+        $template->{'subs'}{$key} = eval "sub { my (\$c, \$p, \$t, \$i) = \@_; $code_obj->{subs}{$key}; }";
     }
 
     return $template;
@@ -473,7 +473,9 @@ my %codegen = (
         walk($node->{'nodes'}, $ctx);
         $context->{'subs'}{$node->{'n'}} = $ctx->{'code'};
         if (!$context->{'in_partial'}) {
-            $context->{'code'} += sprintf('$t->sub("%s",$c,$p,$i);',
+            # in a bare block so that fuse() doesn't merge the following
+            # $t->b(...) into this call's arguments
+            $context->{'code'} .= sprintf('{ $t->sub("%s",$c,$p,$i); }',
                 esc($node->{'n'})
             );
         }
