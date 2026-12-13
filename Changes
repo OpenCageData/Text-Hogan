@@ -1,6 +1,8 @@
 Revision history for perl module Text::Hogan
 
 2.07
+    * template text "{2028}" / "{2029}" was rendered as "2028" / "2029": remove
+      broken U+2028/U+2029 escaping ("\u{2028}" is not a code point in Perl)
 
 2.06 2026-08-13
     * Github Actions

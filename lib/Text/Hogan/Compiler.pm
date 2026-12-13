@@ -15,11 +15,6 @@ my $r_newline       = qr/\n/;
 my $r_cr            = qr/\r/;
 my $r_slash         = qr/\\/;
 
-my $linesep         = "\u{2028}";
-my $paragraphsep    = "\u{2029}";
-my $r_linesep       = qr/\Q$linesep\E/;
-my $r_paragraphsep  = qr/\Q$paragraphsep\E/;
-
 my %tags = (
     '#' => 1, '^' => 2, '<' => 3, '$' => 4,
     '/' => 5, '!' => 6, '>' => 7, '=' => 8, '_v' => 9,
@@ -397,8 +392,8 @@ sub esc {
     $s =~ s/$r_quot/\\\"/g;
     $s =~ s/$r_newline/\\n/g;
     $s =~ s/$r_cr/\\r/g;
-    $s =~ s/$r_linesep/\\u2028/g;
-    $s =~ s/$r_paragraphsep/\\u2029/g;
+    # hogan.js also escapes U+2028/U+2029 because they end a JavaScript
+    # string literal; in a Perl string literal they are ordinary characters.
 
     # specific for Text::Hogan / Perl
     $s =~ s/\$/\\\$/g;
