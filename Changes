@@ -1,6 +1,8 @@
 Revision history for perl module Text::Hogan
 
-2.07
+2.08
+
+2.07 2026-12-13
     * fix {{$block}} substitutions, which rendered the whole template as an empty
       string: "+=" instead of ".=" in the code generator, wrong argument list
       of the generated block subs, and fuse() merging text after a block
